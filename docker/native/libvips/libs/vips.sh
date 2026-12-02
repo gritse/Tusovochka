@@ -6,12 +6,11 @@ EXCLUDE_LIBS=$(find "$PREFIX/lib" -maxdepth 1 -name '*.a' ! -name 'libglib-2.0.a
 # Localize g_param_spec_types to avoid collisions with other shared libraries, see https://github.com/lovell/sharp/issues/2535
 printf "{local:g_param_spec_types;};" > vips.map
 
-# Don't build man pages, translations, tools or (fuzz) tests
-sed -i "/subdir('man')/{N;N;N;N;d;}" meson.build
-
 # Every loader whose library isn't built above is disabled by name, so that an unexpected library in the build image
-# fails the build instead of quietly widening what libvips will parse
+# fails the build instead of quietly widening what libvips will parse. Man pages, translations, tools and tests are
+# not built either (fuzz targets are off by default).
 CFLAGS="$CFLAGS -O3" CXXFLAGS="$CXXFLAGS -O3" MESON_LIBRARY=shared MESON_INSTALL_TAG=runtime meson_install \
+	-Dman=false -Dpo=false -Dtools=false -Dtests=false \
 	-Ddeprecated=false -Dexamples=false -Dcplusplus=false -Dintrospection=disabled -Dmodules=disabled \
 	-Dcfitsio=disabled -Dfftw=disabled -Dfontconfig=disabled -Djpeg-xl=disabled -Dmagick=disabled -Dmatio=disabled \
 	-Dnifti=disabled -Dopenexr=disabled -Dopenjpeg=disabled -Dopenslide=disabled -Dorc=disabled -Dpangocairo=disabled \
