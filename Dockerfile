@@ -1,7 +1,7 @@
 # The native media libraries are built from source (see docker/native) on the same Ubuntu release as the runtime
 # image, so that they link against the same glibc. The three build stages run in parallel.
 
-FROM ubuntu:26.04@sha256:2431ef40ba297198424288808116592542a461063c4abe97e2bbe048582b8d49 AS toolchain
+FROM ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd AS toolchain
 
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
 	build-essential autoconf automake bzip2 cmake gettext gperf meson nasm ninja-build patch pkgconf python3 python3-packaging \
